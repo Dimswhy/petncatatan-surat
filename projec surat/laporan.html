@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan - Aplikasi Agenda Surat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-black text-white h-screen p-4">
+    <h2 class="text-lg font-bold mb-6">Menu</h2>
+    <ul class="space-y-2">
+      <li><a href="dasborad.html" class="block p-2 hover:bg-red-600 rounded">Dashboard</a></li>
+      <li><a href="surat_masuk.html" class="block p-2 hover:bg-red-600 rounded">Surat Masuk</a></li>
+      <li><a href="surat_keluar.html" class="block p-2 hover:bg-red-600 rounded">Surat Keluar</a></li>
+      <li><a href="laporan.html" class="block p-2 bg-red-600 rounded">Laporan</a></li>
+    </ul>
+  </aside>
+
+  <!-- Konten -->
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-bold mb-4">📊 Laporan Surat</h1>
+
+    <!-- Data Kwartir -->
+    <div class="bg-white p-4 rounded shadow mb-6">
+      <h2 class="font-semibold mb-3">Data Kwartir</h2>
+      <table class="w-full border">
+        <tr>
+          <td class="border p-2 font-semibold">Nomor Kwartir</td>
+          <td class="border p-2">09.23.05</td>
+        </tr>
+        <tr>
+          <td class="border p-2 font-semibold">Alamat</td>
+          <td class="border p-2">Jl. Raya Pule No. 10, Trenggalek</td>
+        </tr>
+        <tr>
+          <td class="border p-2 font-semibold">Kwarcab</td>
+          <td class="border p-2">Trenggalek</td>
+        </tr>
+        <tr>
+          <td class="border p-2 font-semibold">Kwarda</td>
+          <td class="border p-2">Jawa Timur</td>
+        </tr>
+        <tr>
+          <td class="border p-2 font-semibold">Kode Pos</td>
+          <td class="border p-2">66362</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Grafik Surat -->
+    <div class="bg-white p-4 rounded shadow mb-6">
+      <h2 class="font-semibold mb-3">Grafik Surat Masuk & Keluar</h2>
+      <canvas id="chartSurat" height="120"></canvas>
+    </div>
+
+    <!-- Rekap Surat -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-3">Rekap Surat per Bulan</h2>
+      <table class="w-full border text-center">
+        <thead class="bg-red-600 text-white">
+          <tr>
+            <th class="border p-2">Bulan</th>
+            <th class="border p-2">Surat Masuk</th>
+            <th class="border p-2">Surat Keluar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border p-2">Januari</td>
+            <td class="border p-2">12</td>
+            <td class="border p-2">7</td>
+          </tr>
+          <tr>
+            <td class="border p-2">Februari</td>
+            <td class="border p-2">9</td>
+            <td class="border p-2">6</td>
+          </tr>
+          <tr>
+            <td class="border p-2">Maret</td>
+            <td class="border p-2">15</td>
+            <td class="border p-2">11</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const ctx = document.getElementById('chartSurat').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Januari', 'Februari', 'Maret'],
+        datasets: [
+          {
+            label: 'Surat Masuk',
+            data: [12, 9, 15],
+            backgroundColor: 'rgba(54, 162, 235, 0.7)'
+          },
+          {
+            label: 'Surat Keluar',
+            data: [7, 6, 11],
+            backgroundColor: 'rgba(255, 99, 132, 0.7)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

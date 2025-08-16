@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasifikasi Surat - Aplikasi Agenda Surat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-black text-white h-screen p-4">
+    <h2 class="text-lg font-bold mb-6">Menu</h2>
+    <ul class="space-y-2">
+      <li><a href="dasborad.html" class="block p-2 hover:bg-red-600 rounded">Dashboard</a></li>
+      <li><a href="surat masuk.html" class="block p-2 hover:bg-red-600 rounded">Surat Masuk</a></li>
+      <li><a href="surat keluar.html" class="block p-2 hover:bg-red-600 rounded">Surat Keluar</a></li>
+      <li><a href="laporan.html" class="block p-2 hover:bg-red-600 rounded">Laporan</a></li>
+      <li><a href="kode klasifikasi.html" class="block p-2 bg-red-600 rounded">Klasifikasi</a></li>
+    </ul>
+  </aside>
+
+  <!-- Konten -->
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-bold mb-4">📂 Klasifikasi Surat</h1>
+
+    <!-- Form Tambah Klasifikasi -->
+    <div class="bg-white p-4 rounded shadow mb-6">
+      <h2 class="font-semibold mb-3">Tambah Klasifikasi</h2>
+      <form id="formKlasifikasi" class="space-y-3">
+        <div>
+          <label class="block mb-1">Kode Klasifikasi</label>
+          <input type="text" id="kode" class="w-full border rounded p-2" placeholder="Contoh: 001">
+        </div>
+        <div>
+          <label class="block mb-1">Nama Klasifikasi</label>
+          <input type="text" id="nama" class="w-full border rounded p-2" placeholder="Contoh: Undangan">
+        </div>
+        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Simpan</button>
+      </form>
+    </div>
+
+    <!-- Daftar Klasifikasi -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-3">Daftar Klasifikasi</h2>
+      <table class="w-full border text-center">
+        <thead class="bg-red-600 text-white">
+          <tr>
+            <th class="border p-2">No</th>
+            <th class="border p-2">Kode</th>
+            <th class="border p-2">Nama Klasifikasi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelKlasifikasi">
+          <tr>
+            <td class="border p-2">1</td>
+            <td class="border p-2">001</td>
+            <td class="border p-2">Undangan</td>
+          </tr>
+          <tr>
+            <td class="border p-2">2</td>
+            <td class="border p-2">002</td>
+            <td class="border p-2">Laporan</td>
+          </tr>
+          <tr>
+            <td class="border p-2">3</td>
+            <td class="border p-2">003</td>
+            <td class="border p-2">Surat Keputusan (SK)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("formKlasifikasi");
+    const tabel = document.getElementById("tabelKlasifikasi");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const kode = document.getElementById("kode").value;
+      const nama = document.getElementById("nama").value;
+
+      if (kode && nama) {
+        const rowCount = tabel.rows.length + 1;
+        const row = tabel.insertRow();
+        row.innerHTML = `
+          <td class="border p-2">${rowCount}</td>
+          <td class="border p-2">${kode}</td>
+          <td class="border p-2">${nama}</td>
+        `;
+        form.reset();
+      } else {
+        alert("Isi semua field terlebih dahulu!");
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Surat - Kwarran Pule</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+    header {
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 220px;
+      background-color: #111;
+      height: 100vh;
+      padding-top: 20px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background-color: #8b0000;
+    }
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+    .cards {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .card {
+      flex: 1;
+      background-color: #8b0000;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .card span {
+      display: block;
+      font-size: 28px;
+      margin-top: 10px;
+      color: gold;
+    }
+    .chart-container {
+      background-color: #111;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+    h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>APLIKASI AGENDA SURAT KWARTIR RANTING GERAKAN PRAMUKA PULE</header>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <a class="active" href="#">🏠 Dashboard</a>
+      <a href="surat masuk.html">📩 Surat Masuk</a>
+      <a href="surat keluar.html">✈ Surat Keluar</a>
+      <a href="laporan.html">📊 Laporan</a>
+      <a href="kode klasifikasi.html">📑 Kode Klasifikasi</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <!-- Cards -->
+      <div class="cards">
+        <div class="card">
+          SURAT MASUK
+          <span id="totalMasuk">0</span>
+        </div>
+        <div class="card">
+          SURAT KELUAR
+          <span id="totalKeluar">0</span>
+        </div>
+      </div>
+
+      <!-- Grafik Surat Masuk -->
+      <div class="chart-container">
+        <h3 style="text-align:center;">GRAFIK SURAT MASUK</h3>
+        <canvas id="chartMasuk"></canvas>
+      </div>
+
+      <!-- Grafik Surat Keluar -->
+      <div class="chart-container">
+        <h3 style="text-align:center;">GRAFIK SURAT KELUAR</h3>
+        <canvas id="chartKeluar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bulan = ["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGS","SEP","OKT","NOV","DES"];
+
+    // Data dummy (nanti diganti dari database / API)
+    const dataMasuk = [5,10,7,12,3,8,14,9,6,11,4,10];
+    const dataKeluar = [3,6,4,9,2,7,11,8,5,10,3,8];
+
+    // Hitung total untuk card
+    document.getElementById("totalMasuk").innerText = dataMasuk.reduce((a,b)=>a+b,0);
+    document.getElementById("totalKeluar").innerText = dataKeluar.reduce((a,b)=>a+b,0);
+
+    // Chart Surat Masuk
+    new Chart(document.getElementById("chartMasuk"), {
+      type: "bar",
+      data: {
+        labels: bulan,
+        datasets: [{
+          label: "Surat Masuk",
+          data: dataMasuk,
+          backgroundColor: "gold",
+          borderColor: "white",
+          borderWidth: 1
+        }]
+      },
+      options: {
+        plugins: { legend: { labels: { color: "white" } } },
+        scales: { 
+          x: { ticks: { color: "white" } }, 
+          y: { ticks: { color: "white" } } 
+        }
+      }
+    });
+
+    // Chart Surat Keluar
+    new Chart(document.getElementById("chartKeluar"), {
+      type: "bar",
+      data: {
+        labels: bulan,
+        datasets: [{
+          label: "Surat Keluar",
+          data: dataKeluar,
+          backgroundColor: "dodgerblue",
+          borderColor: "white",
+          borderWidth: 1
+        }]
+      },
+      options: {
+        plugins: { legend: { labels: { color: "white" } } },
+        scales: { 
+          x: { ticks: { color: "white" } }, 
+          y: { ticks: { color: "white" } } 
+        }
+      }
+    });
+  </script>
+</body>
+</html>
